@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AwerZip.MainPage"
+             xmlns:local="clr-namespace:AwerZip.VMs"
+             x:DataType="local:MainPageVM"
+             Title="Menu">
+
+    <Grid Padding="10">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Button Grid.Row="0" Grid.Column="0" Margin="10"
+                Text="Docs" Command="{Binding DocsViewerCmd}"/>
+        <Button Grid.Row="0" Grid.Column="1" Margin="10"
+            Text="Imgs" Command="{Binding ImgsViewerCmd}"/>
+    </Grid>
+
+</ContentPage>

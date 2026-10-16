@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AwerZip.Pages.FilesViewer"
              xmlns:local="clr-namespace:AwerZip.VMs"
+             xmlns:cont="clr-namespace:AwerZip.Controls"
              x:DataType="local:FilesViewerVM"
              Title="Files">
     <VerticalStackLayout>
@@ -10,5 +11,8 @@
             Text="Files"
             VerticalOptions="Center" 
             HorizontalOptions="Center" />
+        <cont:FileCell FileName="Check">
+            
+        </cont:FileCell>
     </VerticalStackLayout>
 </ContentPage>

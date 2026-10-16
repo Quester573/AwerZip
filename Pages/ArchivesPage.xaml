@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AwerZip.Pages.ArchivesPage"
              xmlns:local="clr-namespace:AwerZip.VMs"
-             x:DataType="local:ArchivesPageVM">
+             x:DataType="local:ArchivesPageVM"
+             Title="Archives">
     <VerticalStackLayout>
         <Label 
             Text="Welcome"

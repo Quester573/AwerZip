@@ -27,7 +27,7 @@ internal class MainPageVM : BaseVM
     {
         DocsViewerCmd = new Command(() =>
         {
-            Shell.Current.GoToAsync(nameof(DocumentsViewer));
+            Shell.Current.GoToAsync(nameof(FilesViewer));
         });
         ImgsViewerCmd = new Command(() =>
         {

@@ -7,23 +7,30 @@ public partial class FileCell : ContentView
         InitializeComponent();
     }
 
+	// FileName
     public static readonly BindableProperty FileNameProperty =
 		BindableProperty.Create(
 			nameof(FileName),
 			typeof(string),
 			typeof(FileCell),
-			string.Empty,
-            propertyChanged: OnFileNameChanged
+			string.Empty
         );
 	public string FileName
 	{
 		get { return (string)GetValue(FileNameProperty); }
 		set { SetValue(FileNameProperty, value); }
 	}
-	static void OnFileNameChanged(BindableObject bindable, object oldValue, object newValue)
+
+	// FileIcon
+	public static readonly BindableProperty FileIconProperty =
+		BindableProperty.Create(
+			nameof(FileIcon),
+			typeof(Image),
+			typeof(FileCell)
+		);
+	public Image FileIcon
 	{
-		var cell = (FileCell)bindable;
-		cell.FileName = (string)newValue;
-		cell.FileNameLabel.Text = (string)newValue;
+		get { return (Image)GetValue(FileIconProperty); }
+		set { SetValue(FileIconProperty, value); }
 	}
 }

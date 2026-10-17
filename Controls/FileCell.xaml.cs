@@ -33,4 +33,17 @@ public partial class FileCell : ContentView
 		get { return (Image)GetValue(FileIconProperty); }
 		set { SetValue(FileIconProperty, value); }
 	}
+
+    // ButtonIcon
+    public static readonly BindableProperty ButtonIconProperty =
+        BindableProperty.Create(
+            nameof(ButtonIcon),
+            typeof(Image),
+            typeof(FileCell)
+        );
+    public Image ButtonIcon
+    {
+        get { return (Image)GetValue(ButtonIconProperty); }
+        set { SetValue(ButtonIconProperty, value); }
+    }
 }

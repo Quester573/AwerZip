@@ -4,15 +4,28 @@
              x:Class="AwerZip.Pages.FilesViewer"
              xmlns:local="clr-namespace:AwerZip.VMs"
              xmlns:cont="clr-namespace:AwerZip.Controls"
+             xmlns:photos="clr-namespace:AwerZip.Services.FilesScanner"
              x:DataType="local:FilesViewerVM"
              Title="Files">
-    <VerticalStackLayout>
-        <Label 
-            Text="Files"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-        <cont:FileCell FileName="Check">
-            
-        </cont:FileCell>
-    </VerticalStackLayout>
+    <CollectionView ItemsSource="{Binding Folders}">
+        <CollectionView.Header>
+            <Label 
+                Text="Files"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+        </CollectionView.Header>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="photos:PhotoFolder">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="5*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Grid.Column="1" Text="{Binding AbsolutePath}"/>
+                    <Button Grid.Column="2" Margin="3"/>
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
 </ContentPage>

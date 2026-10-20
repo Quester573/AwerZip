@@ -86,6 +86,13 @@
 	  <MauiXaml Update="Pages\FilesViewer.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Pages\ImagesViewer.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="AFS\" />
 	</ItemGroup>
 
 </Project>

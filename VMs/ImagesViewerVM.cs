@@ -7,7 +7,7 @@ using System.Text;
 namespace AwerZip.VMs;
 
 
-public class ImagesViewerVM : IQueryAttributable
+public class ImagesViewerVM : BaseVM, IQueryAttributable
 {
     PhotoFolder? Album { get; set; }
 

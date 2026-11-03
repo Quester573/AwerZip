@@ -21,8 +21,6 @@ namespace AwerZip
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
-            builder.Services.AddTransient<MainPage>();
-            builder.Services.AddTransient<MainPageVM>();
             builder.Services.AddTransient<FilesViewer>();
             builder.Services.AddTransient<FilesViewerVM>();
             builder.Services.AddTransient<ImagesViewer>();

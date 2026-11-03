@@ -6,7 +6,7 @@ using System.Text;
 
 namespace AwerZip.VMs;
 
-internal abstract class BaseVM : INotifyPropertyChanged
+public abstract class BaseVM : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
     public void OnPropertyChanged([CallerMemberName]string? prp = "")

@@ -24,17 +24,10 @@ internal class FilesViewerVM : BaseVM
 
         OpenAlbumCmd = new Command(async (object folder) =>
         {
-            var g = Shell.Current?.CurrentState?.Location;
-            try
-            {
-                await Shell.Current.GoToAsync($"{nameof(ImagesViewer)}",
-                    new Dictionary<string, object> { { nameof(PhotoFolder), folder } });
-            }
-            catch(Exception ex)
-            {
-                int r = 0;
-            }
-            var h = Shell.Current?.CurrentState?.Location;
+            if (Shell.Current is null)
+                return;
+            await Shell.Current.GoToAsync(nameof(ImagesViewer),
+                new Dictionary<string, object> { { nameof(PhotoFolder), folder } });
         });
     }
 

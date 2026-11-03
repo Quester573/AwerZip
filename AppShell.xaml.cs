@@ -8,7 +8,6 @@ namespace AwerZip
         {
             InitializeComponent();
 
-            Routing.RegisterRoute(nameof(MainPage), typeof(MainPage));
             Routing.RegisterRoute(nameof(DocumentsViewer), typeof(DocumentsViewer));
             Routing.RegisterRoute(nameof(FilesViewer), typeof(FilesViewer));
             Routing.RegisterRoute(nameof(ImagesViewer), typeof(ImagesViewer));

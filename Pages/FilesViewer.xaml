@@ -9,22 +9,24 @@
              Title="Files">
     <CollectionView ItemsSource="{Binding Folders}">
         <CollectionView.Header>
-            <Label 
+            <Label
                 Text="Files"
                 VerticalOptions="Center" 
                 HorizontalOptions="Center" />
         </CollectionView.Header>
         <CollectionView.ItemTemplate>
             <DataTemplate x:DataType="photos:PhotoFolder">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="5*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="1" Text="{Binding AbsolutePath}"/>
-                    <Button Grid.Column="2" Margin="3"/>
-                </Grid>
+                <HorizontalStackLayout Spacing="10">
+                    <HorizontalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Command="{Binding
+                            Source={RelativeSource AncestorType={x:Type local:FilesViewerVM}},
+                            Path=OpenAlbumCmd}"
+                            CommandParameter="{Binding .}"/>
+                    </HorizontalStackLayout.GestureRecognizers>
+                    <Image Source="folder.png"/>
+                    <Label Text="{Binding AbsolutePath}"/>
+                </HorizontalStackLayout>
             </DataTemplate>
         </CollectionView.ItemTemplate>
     </CollectionView>

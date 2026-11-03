@@ -9,17 +9,6 @@ namespace AwerZip.VMs;
 
 internal class MainPageVM : BaseVM
 {
-    string? _knm;
-    public string? Knm
-    {
-        get { return _knm; }
-        set
-        {
-            _knm = value;
-            OnPropertyChanged();
-        }
-    }
-
     public ICommand DocsViewerCmd { get; set; }
     public ICommand ImgsViewerCmd { get; set; }
 

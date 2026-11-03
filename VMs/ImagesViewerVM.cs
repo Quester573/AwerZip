@@ -6,12 +6,22 @@ using System.Text;
 
 namespace AwerZip.VMs;
 
-internal class ImagesViewerVM
-{
-    //ObservableCollection<PhotoFile> Photos {  get; set; }
 
-    //public ImagesViewerVM(IReadOnlyList<PhotoFile> _photos)
-    //{
-    //    Photos = new ObservableCollection<PhotoFile>(_photos);
-    //}
+public class ImagesViewerVM : IQueryAttributable
+{
+    PhotoFolder? Album { get; set; }
+
+    ObservableCollection<PhotoFile> Photos { get; set; }
+
+    public ImagesViewerVM()
+    {
+        Photos = new ObservableCollection<PhotoFile>();
+        //Photos.Add(album.Files[0]);
+    }
+
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
+        if (query.TryGetValue(nameof(PhotoFolder), out var value) && value is PhotoFolder f)
+            Album = f;
+    }
 }

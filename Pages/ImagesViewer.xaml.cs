@@ -4,9 +4,9 @@ namespace AwerZip.Pages;
 
 public partial class ImagesViewer : ContentPage
 {
-	public ImagesViewer(ImagesViewerVM vm)
+	public ImagesViewer()
 	{
 		InitializeComponent();
-		BindingContext = vm;
+		BindingContext = new ImagesViewerVM();
 	}
 }

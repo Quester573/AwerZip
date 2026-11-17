@@ -1,4 +1,6 @@
 ﻿using AwerZip.Pages;
+using AwerZip.Services.ChoosenFilesHandler;
+using AwerZip.Services.FileMapManager;
 using AwerZip.Services.FilesScanner;
 using AwerZip.VMs;
 using Microsoft.Extensions.Logging;
@@ -21,6 +23,9 @@ namespace AwerZip
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
+            builder.Services.AddSingleton<ChoosenFilesList>();
+            builder.Services.AddSingleton<FilesManager>();
+
             builder.Services.AddTransient<FilesViewer>();
             builder.Services.AddTransient<FilesViewerVM>();
             builder.Services.AddTransient<ImagesViewer>();

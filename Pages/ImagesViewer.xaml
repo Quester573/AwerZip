@@ -5,5 +5,28 @@
              xmlns:local="clr-namespace:AwerZip.VMs"
              x:DataType="local:ImagesViewerVM"
              Title="ImagesViewer">
-    
+
+    <CollectionView ItemsSource="{Binding Photos}" SelectionMode="None">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="local:PhotoItemVM">
+                <Grid Padding="4">
+                    <HorizontalStackLayout Spacing="10">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.TapElemCmd}"
+                                CommandParameter="{Binding .}" />
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <Label Text="{Binding File.Name}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <!-- индикатор выбора: галочка/рамка, видимая при IsSelected -->
+                    <Border Stroke="DodgerBlue"
+                            StrokeThickness="2"
+                            BackgroundColor="#220078D7"
+                            IsVisible="{Binding IsSelected}"
+                            InputTransparent="True" />
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
 </ContentPage>

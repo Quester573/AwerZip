@@ -11,7 +11,7 @@ public sealed record PhotoFile(string Name, Android.Net.Uri Uri);
 #else
 public sealed record PhotoFile(string Name, String Uri);
 #endif
-public sealed record PhotoFolder(string AbsolutePath, IReadOnlyList<PhotoFile> Files);
+public sealed record PhotoFolder(string AbsolutePath, IList<PhotoFile> Files);
 
 #if ANDROID
 
@@ -19,30 +19,6 @@ public static class JpgScanner
 {
     public static List<PhotoFolder> GetFoldersWithJpg()
     {
-        //var status = Permissions.CheckStatusAsync<Permissions.Photos>();
-        //var ctx = Microsoft.Maui.ApplicationModel.Platform.AppContext;
-        //var t = Android.OS.Process.MyUserHandle();
-
-        //// API 34+
-        //if (OperatingSystem.IsAndroidVersionAtLeast(34))
-        //{
-        //    var partial = ctx.CheckSelfPermission("android.permission.READ_MEDIA_VISUAL_USER_SELECTED")
-        //                  == Android.Content.PM.Permission.Granted;
-        //    var full = ctx.CheckSelfPermission("android.permission.READ_MEDIA_IMAGES")
-        //                  == Android.Content.PM.Permission.Granted;
-        //    //System.Diagnostics.Debug.WriteLine($"full={full} partial={partial}");
-        //}
-        //var ctx = Platform.AppContext;
-        //var pm = ctx.PackageManager!;
-        //var pkg = ctx.PackageName!;
-
-        //// Все разрешения, объявленные в манифесте приложения
-        //var requested = pm.GetPackageInfo(pkg, PackageInfoFlags.Permissions)!
-        //                  .RequestedPermissions ?? Array.Empty<string>();
-        //var granted = requested
-        //    .Where(p => ctx.CheckSelfPermission(p) == Permission.Granted)
-        //    .ToList();
-
         var map = new Dictionary<string, List<PhotoFile>>(StringComparer.Ordinal);
 
         var resolver = Android.App.Application.Context.ContentResolver!;
@@ -74,10 +50,8 @@ public static class JpgScanner
                 continue;
 
             var rel = cursor.GetString(relIdx);
-            //var rel = cursor.GetString(relIdx)!.TrimEnd('/');
             if (string.IsNullOrEmpty(rel)) continue;
 
-            //var abs = "/storage/emulated/0/" + rel.TrimEnd('/');
             var abs = rel.TrimEnd('/');
             var id = cursor.GetLong(idIdx);
             var uri = ContentUris.WithAppendedId(collection, id)!;

@@ -7,7 +7,7 @@
              xmlns:photos="clr-namespace:AwerZip.Services.FilesScanner"
              x:DataType="local:FilesViewerVM"
              Title="Files">
-    <CollectionView ItemsSource="{Binding Folders}">
+    <CollectionView ItemsSource="{Binding Manager.Albums}">
         <CollectionView.Header>
             <Label
                 Text="Files"
@@ -19,8 +19,7 @@
                 <HorizontalStackLayout Spacing="10">
                     <HorizontalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer
-                            Command="{Binding
-                            Source={RelativeSource AncestorType={x:Type local:FilesViewerVM}},
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:FilesViewerVM}},
                             Path=OpenAlbumCmd}"
                             CommandParameter="{Binding .}"/>
                     </HorizontalStackLayout.GestureRecognizers>

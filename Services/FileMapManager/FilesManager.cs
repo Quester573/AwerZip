@@ -25,9 +25,6 @@ public class FilesManager
     /// </summary>
     public void Select(PhotoFolder folder, PhotoFile file)
     {
-        ArgumentNullException.ThrowIfNull(folder);
-        ArgumentNullException.ThrowIfNull(file);
-
         int index = folder.Files.IndexOf(file);
         if (index < 0)
             throw new ArgumentException("Файл не принадлежит указанной папке.", nameof(file));
@@ -44,9 +41,6 @@ public class FilesManager
     /// </summary>
     public void Deselect(PhotoFolder folder, PhotoFile file)
     {
-        ArgumentNullException.ThrowIfNull(folder);
-        ArgumentNullException.ThrowIfNull(file);
-
         int index = folder.Files.IndexOf(file);
         if (index < 0)
             throw new ArgumentException("Файл не принадлежит указанной папке.", nameof(file));
@@ -62,8 +56,6 @@ public class FilesManager
     /// </summary>
     public void Deselect(PhotoFile file)
     {
-        ArgumentNullException.ThrowIfNull(file);
-
         if (!ChosenFiles.Remove(file))
             return; // не был выбран — no-op
 
@@ -88,8 +80,6 @@ public class FilesManager
     /// </summary>
     public List<int> GetChosen(PhotoFolder folder)
     {
-        ArgumentNullException.ThrowIfNull(folder);
-
         var chosenSet = new HashSet<PhotoFile>(ChosenFiles);
         var result = new List<int>();
         for (int i = 0; i < folder.Files.Count; i++)

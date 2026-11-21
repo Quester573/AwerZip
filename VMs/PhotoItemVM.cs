@@ -6,10 +6,10 @@ using System.Text;
 
 namespace AwerZip.VMs;
 
-public class PhotoItemVM : BaseVM
+public class PhotoItemVM(PhotoFile file, bool selected) : BaseVM
 {
-    public PhotoFile File { get; }
-    private bool _isSelected;
+    public PhotoFile File { get; } = file;
+    private bool _isSelected = selected;
     public bool IsSelected
     {
         get => _isSelected;
@@ -20,5 +20,4 @@ public class PhotoItemVM : BaseVM
             OnPropertyChanged();
         }
     }
-    public PhotoItemVM(PhotoFile file, bool selected) { File = file; IsSelected = selected; }
 }

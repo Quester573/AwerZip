@@ -23,11 +23,11 @@ public class ImagesViewerVM : BaseVM, IQueryAttributable
     public ImagesViewerVM()
     {
         Manager = GetService<FilesManager>();
-        Manager.RemoveFromChosen += OnRemovedElsewhere;
+        Manager.RemoveFromChosen += OnRemoved;
 
         TapElemCmd = new Command<PhotoItemVM>(item =>
         {
-            if (item is null || Album is null) return;
+            if (Album is null) return;
 
             if (item.IsSelected)
             {
@@ -53,8 +53,7 @@ public class ImagesViewerVM : BaseVM, IQueryAttributable
         }
     }
 
-    // файл сняли с выбора в другом месте (например, на странице ChosenFiles)
-    private void OnRemovedElsewhere(PhotoFile file, PhotoFolder folder, int index)
+    private void OnRemoved(PhotoFile file, PhotoFolder folder, int index)
     {
         if (folder != Album) return;
         var item = Photos.FirstOrDefault(x => x.File == file);

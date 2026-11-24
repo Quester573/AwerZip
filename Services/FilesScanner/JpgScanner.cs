@@ -2,16 +2,17 @@
 using Android.Provider;
 using Android.Content;
 using Android.Content.PM;
+using Android.OS;
 #endif
 
 namespace AwerZip.Services.FilesScanner;
 
-#if ANDROID
-public sealed record PhotoFile(string Name, Android.Net.Uri Uri);
-#else
-public sealed record PhotoFile(string Name, String Uri);
-#endif
-public sealed record PhotoFolder(string AbsolutePath, IList<PhotoFile> Files);
+//#if ANDROID
+//public sealed record PhotoFile(string Name, Android.Net.Uri Uri);
+//#else
+//public sealed record PhotoFile(string Name, String Uri);
+//#endif
+//public sealed record PhotoFolder(string AbsolutePath, IList<PhotoFile> Files);
 
 #if ANDROID
 
@@ -79,15 +80,112 @@ public static class JpgScanner
     }
 
     /// <summary>
-    /// Если нужны именно байты в памяти — например, для отправки в API.
+    /// Сохраняет поток в локальное хранилище приложения (FileSystem.AppDataDirectory).
+    /// Возвращает абсолютный путь к сохранённому файлу.
+    /// Поток НЕ закрывается — это ответственность вызывающего.
     /// </summary>
-    public static async Task<byte[]> ReadAllBytesAsync(PhotoFile file, CancellationToken ct = default)
+    public static async Task<string> SaveToLocalAsync(
+        Stream source,
+        string fileName,
+        CancellationToken ct = default)
     {
-        await using var stream = OpenStream(file);
-        using var ms = new MemoryStream();
-        await stream.CopyToAsync(ms, ct);
-        return ms.ToArray();
+        if (string.IsNullOrWhiteSpace(fileName))
+            throw new ArgumentException("Имя файла не задано", nameof(fileName));
+
+        // Защита от path traversal и недопустимых символов
+        var safeName = Path.GetFileName(fileName);
+        if (string.IsNullOrEmpty(safeName))
+            throw new ArgumentException("Некорректное имя файла", nameof(fileName));
+
+        var localDir = Path.Combine(FileSystem.AppDataDirectory, "local");
+        Directory.CreateDirectory(localDir);
+
+        var destPath = Path.Combine(localDir, safeName);
+
+        // Если файл уже есть — перезаписываем (FileMode.Create).
+        await using var dest = new FileStream(
+            destPath,
+            FileMode.Create,
+            FileAccess.Write,
+            FileShare.None,
+            bufferSize: 81920,
+            useAsync: true);
+
+        await source.CopyToAsync(dest, ct);
+        await dest.FlushAsync(ct);
+
+        return destPath;
     }
+
+    public static async Task<string> SaveToPicturesUnpackedAsync(
+        Stream source,
+        string dirName,
+        string fileName,
+        CancellationToken ct = default)
+{
+    if (string.IsNullOrWhiteSpace(dirName))
+        throw new ArgumentException("Папка не задана", nameof(dirName));
+    if (string.IsNullOrWhiteSpace(fileName))
+        throw new ArgumentException("Имя файла не задано", nameof(fileName));
+
+    // Защита от path traversal: только имя, без слэшей
+    var safeDir  = Path.GetFileName(dirName.Trim());
+    var safeName = Path.GetFileName(fileName);
+    if (string.IsNullOrEmpty(safeDir) || string.IsNullOrEmpty(safeName))
+        throw new ArgumentException("Некорректное имя папки или файла");
+
+    var resolver   = Android.App.Application.Context.ContentResolver!;
+    var collection = MediaStore.Images.Media.GetContentUri(MediaStore.VolumeExternalPrimary)!;
+
+    var relativePath = $"{Android.OS.Environment.DirectoryPictures}/Unpacked/{safeDir}";
+
+    var values = new ContentValues();
+    values.Put(MediaStore.Images.Media.InterfaceConsts.DisplayName, safeName);
+    values.Put(MediaStore.Images.Media.InterfaceConsts.MimeType, GetMime(safeName));
+    values.Put(MediaStore.Images.Media.InterfaceConsts.RelativePath, relativePath);
+    // На Q+ обязательно IS_PENDING=1 на время записи, чтобы файл не был виден "наполовину"
+    if (Build.VERSION.SdkInt >= BuildVersionCodes.Q)
+        values.Put(MediaStore.Images.Media.InterfaceConsts.IsPending, 1);
+
+    var uri = resolver.Insert(collection, values)
+              ?? throw new IOException("Не удалось создать запись в MediaStore");
+
+    try
+    {
+        await using (var dest = resolver.OpenOutputStream(uri)
+                     ?? throw new IOException("Не удалось открыть поток записи"))
+        {
+            await source.CopyToAsync(dest, ct);
+            await dest.FlushAsync(ct);
+        }
+
+        if (Build.VERSION.SdkInt >= BuildVersionCodes.Q)
+        {
+            var done = new ContentValues();
+            done.Put(MediaStore.Images.Media.InterfaceConsts.IsPending, 0);
+            resolver.Update(uri, done, null, null);
+        }
+
+        return uri.ToString()!;
+    }
+    catch
+    {
+        // При ошибке откатываем вставленную запись, чтобы не оставлять "pending"-мусор
+        try { resolver.Delete(uri, null, null); } catch { /* ignore */ }
+        throw;
+    }
+}
+
+private static string GetMime(string name) =>
+    Path.GetExtension(name).ToLowerInvariant() switch
+    {
+        ".jpg" or ".jpeg" => "image/jpeg",
+        ".png"             => "image/png",
+        ".webp"            => "image/webp",
+        ".gif"             => "image/gif",
+        ".heic"            => "image/heic",
+        _                  => "application/octet-stream"
+    };
 }
 #else
 internal static class JpgScanner
@@ -123,6 +221,73 @@ internal static class JpgScanner
         if (!File.Exists(file.Uri))
             throw new FileNotFoundException($"Не найден {file.Name}");
         return File.OpenRead(file.Uri);
+    }
+
+    /// <summary>
+    /// Сохраняет поток в папку AFS/local/.
+    /// Возвращает абсолютный путь к сохранённому файлу.
+    /// Поток НЕ закрывается — это ответственность вызывающего.
+    /// </summary>
+    public static async Task<string> SaveToLocalAsync(
+        Stream source,
+        string fileName,
+        CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(fileName))
+            throw new ArgumentException("Имя файла не задано", nameof(fileName));
+
+        var safeName = Path.GetFileName(fileName);
+        if (string.IsNullOrEmpty(safeName))
+            throw new ArgumentException("Некорректное имя файла", nameof(fileName));
+
+        var localDir = Path.Combine("C:/My/Progs/MAUI/AwerZip/AFS/", "local");
+        Directory.CreateDirectory(localDir);
+
+        var destPath = Path.Combine(localDir, safeName);
+
+        await using var dest = new FileStream(
+            destPath,
+            FileMode.Create,
+            FileAccess.Write,
+            FileShare.None,
+            bufferSize: 81920,
+            useAsync: true);
+
+        await source.CopyToAsync(dest, ct);
+        await dest.FlushAsync(ct);
+
+        return destPath;
+    }
+
+    public static async Task<string> SaveToPicturesUnpackedAsync(
+        Stream source,
+        string dirName,
+        string fileName,
+        CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(dirName))
+            throw new ArgumentException("Папка не задана", nameof(dirName));
+        if (string.IsNullOrWhiteSpace(fileName))
+            throw new ArgumentException("Имя файла не задано", nameof(fileName));
+
+        var safeDir = Path.GetFileName(dirName.Trim());
+        var safeName = Path.GetFileName(fileName);
+        if (string.IsNullOrEmpty(safeDir) || string.IsNullOrEmpty(safeName))
+            throw new ArgumentException("Некорректное имя папки или файла");
+
+        var destDir = Path.Combine("C:/My/Progs/MAUI/AwerZip/AFS/", "Unpacked", safeDir);
+        Directory.CreateDirectory(destDir);
+
+        var destPath = Path.Combine(destDir, safeName);
+
+        await using var dest = new FileStream(
+            destPath, FileMode.Create, FileAccess.Write, FileShare.None,
+            bufferSize: 81920, useAsync: true);
+
+        await source.CopyToAsync(dest, ct);
+        await dest.FlushAsync(ct);
+
+        return destPath;
     }
 }
 #endif

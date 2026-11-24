@@ -25,6 +25,7 @@ namespace AwerZip
 #endif
             builder.Services.AddSingleton<ChoosenFilesList>();
             builder.Services.AddSingleton<FilesManager>();
+            builder.Services.AddSingleton<ArchesManager>();
 
             builder.Services.AddTransient<FilesViewer>();
             builder.Services.AddTransient<FilesViewerVM>();

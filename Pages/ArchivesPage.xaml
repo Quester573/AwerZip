@@ -3,12 +3,22 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AwerZip.Pages.ArchivesPage"
              xmlns:local="clr-namespace:AwerZip.VMs"
+             xmlns:photos="clr-namespace:AwerZip.Services"
              x:DataType="local:ArchivesPageVM"
              Title="Archives">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <CollectionView
+        ItemsSource="{Binding ArchivesManager.Arches}"
+        SelectionMode="Single"
+        SelectedItem="{Binding SelectedFile}">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="photos:PackedFile">
+                <HorizontalStackLayout>
+                    <Label Text="{Binding Name}"/>
+                </HorizontalStackLayout>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+        <CollectionView.Footer>
+            <Button Command="{Binding DearchCmd}"/>
+        </CollectionView.Footer>
+    </CollectionView>
 </ContentPage>

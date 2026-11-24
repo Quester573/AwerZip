@@ -4,7 +4,7 @@
              x:Class="AwerZip.Pages.FilesViewer"
              xmlns:local="clr-namespace:AwerZip.VMs"
              xmlns:cont="clr-namespace:AwerZip.Controls"
-             xmlns:photos="clr-namespace:AwerZip.Services.FilesScanner"
+             xmlns:photos="clr-namespace:AwerZip.Services"
              x:DataType="local:FilesViewerVM"
              Title="Files">
     <CollectionView ItemsSource="{Binding Manager.Albums}">

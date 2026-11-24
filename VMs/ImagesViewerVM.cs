@@ -1,4 +1,5 @@
-﻿using AwerZip.Services.ChoosenFilesHandler;
+﻿using AwerZip.Services;
+using AwerZip.Services.ChoosenFilesHandler;
 using AwerZip.Services.FileMapManager;
 using AwerZip.Services.FilesScanner;
 using System;

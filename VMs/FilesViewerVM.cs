@@ -1,4 +1,5 @@
 ﻿using AwerZip.Pages;
+using AwerZip.Services;
 using AwerZip.Services.FileMapManager;
 using AwerZip.Services.FilesScanner;
 using System;

@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AwerZip.Pages.ChoosenFilesPage"
              xmlns:local="clr-namespace:AwerZip.VMs"
-             xmlns:photos="clr-namespace:AwerZip.Services.FilesScanner"
+             xmlns:photos="clr-namespace:AwerZip.Services"
              x:DataType="local:ChoosenFilesPageVM"
              Title="Files to pack">
     <CollectionView ItemsSource="{Binding Manager.ChosenFiles}">
@@ -20,5 +20,11 @@
                 </HorizontalStackLayout>
             </DataTemplate>
         </CollectionView.ItemTemplate>
+        <CollectionView.Footer>
+            <VerticalStackLayout Spacing="5">
+                <Entry Placeholder="Name of archive" Text="{Binding ArchName}"/>
+                <Button Command="{Binding CreateArch}"/>
+            </VerticalStackLayout>
+        </CollectionView.Footer>
     </CollectionView>
 </ContentPage>

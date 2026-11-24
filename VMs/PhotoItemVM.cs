@@ -1,4 +1,5 @@
-﻿using AwerZip.Services.FilesScanner;
+﻿using AwerZip.Services;
+using AwerZip.Services.FilesScanner;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

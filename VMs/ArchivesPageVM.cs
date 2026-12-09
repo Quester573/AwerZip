@@ -13,7 +13,16 @@ namespace AwerZip.VMs;
 internal class ArchivesPageVM : BaseVM
 {
     public ArchesManager ArchivesManager { get; }
-    public object? SelectedFile { get; set; }
+    private object? _selectedFile;
+    public object? SelectedFile
+    {
+        get => _selectedFile;
+        set
+        {
+            _selectedFile = value;
+            ((Command)DearchCmd).ChangeCanExecute();
+        }
+    }
     public ICommand DearchCmd { get; }
 
     public ArchivesPageVM()
@@ -35,6 +44,10 @@ internal class ArchivesPageVM : BaseVM
                 }
             }
                 
+        },
+        (object? o) =>
+        {
+            return SelectedFile is not null;
         });
     }
 }

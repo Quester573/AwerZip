@@ -6,25 +6,28 @@
              xmlns:photos="clr-namespace:AwerZip.Services"
              x:DataType="local:ChoosenFilesPageVM"
              Title="Files to pack">
-    <CollectionView ItemsSource="{Binding Manager.ChosenFiles}">
-        <CollectionView.ItemTemplate>
-            <DataTemplate x:DataType="photos:PhotoFile">
-                <HorizontalStackLayout Spacing="10">
-                    <HorizontalStackLayout.GestureRecognizers>
-                        <TapGestureRecognizer
-                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
-                            Path=BindingContext.RemoveFromChosenCmd}"
-                            CommandParameter="{Binding .}"/>
-                    </HorizontalStackLayout.GestureRecognizers>
-                    <Label Text="{Binding Name}"/>
-                </HorizontalStackLayout>
-            </DataTemplate>
-        </CollectionView.ItemTemplate>
-        <CollectionView.Footer>
-            <VerticalStackLayout Spacing="5">
-                <Entry Placeholder="Name of archive" Text="{Binding ArchName}"/>
-                <Button Command="{Binding CreateArch}"/>
-            </VerticalStackLayout>
-        </CollectionView.Footer>
-    </CollectionView>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <CollectionView Grid.Row="0" ItemsSource="{Binding Manager.ChosenFiles}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="photos:PhotoFile">
+                    <HorizontalStackLayout Spacing="10">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer
+                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                        Path=BindingContext.RemoveFromChosenCmd}"
+                        CommandParameter="{Binding .}"/>
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <Label Text="{Binding Name}"/>
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Entry Grid.Row="1" Placeholder="Name of archive" Text="{Binding ArchName}"/>
+        <Button Grid.Row="2" Command="{Binding CreateArch}" Text="Pack"/>
+    </Grid>
 </ContentPage>

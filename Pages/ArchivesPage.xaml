@@ -6,19 +6,24 @@
              xmlns:photos="clr-namespace:AwerZip.Services"
              x:DataType="local:ArchivesPageVM"
              Title="Archives">
-    <CollectionView
-        ItemsSource="{Binding ArchivesManager.Arches}"
-        SelectionMode="Single"
-        SelectedItem="{Binding SelectedFile}">
-        <CollectionView.ItemTemplate>
-            <DataTemplate x:DataType="photos:PackedFile">
-                <HorizontalStackLayout>
-                    <Label Text="{Binding Name}"/>
-                </HorizontalStackLayout>
-            </DataTemplate>
-        </CollectionView.ItemTemplate>
-        <CollectionView.Footer>
-            <Button Command="{Binding DearchCmd}"/>
-        </CollectionView.Footer>
-    </CollectionView>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="12*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <CollectionView
+            Grid.Row="0"
+            ItemsSource="{Binding ArchivesManager.Arches}"
+            SelectionMode="Single"
+            SelectedItem="{Binding SelectedFile}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="photos:PackedFile">
+                    <HorizontalStackLayout>
+                        <Label Text="{Binding Name}"/>
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button Grid.Row="1" Command="{Binding DearchCmd}" Text="Unpack"/>
+    </Grid>
 </ContentPage>

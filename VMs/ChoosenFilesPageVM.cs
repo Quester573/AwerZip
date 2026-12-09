@@ -43,6 +43,8 @@ internal class ChoosenFilesPageVM : BaseVM
             try
             {
                 ArchivesManager.AddArch(ArchName, Manager.ChosenFiles);
+                Manager.ChosenFiles.Clear();
+                ArchName = string.Empty;
                 MessageBox("Message", "Succesfully");
             }
             catch (Exception ex)
